@@ -11,19 +11,19 @@
  *
  * Details: The implementation used here is not actually the original
  * Gomory-Hu, but Gusfield's simplified version: "Very simple methods for all
- * pairs network flow analysis". PushRelabel is used here, but any flow
+ * pairs network flow analysis". Dinic is used here, but any flow
  * implementation that supports `left\_of\_min\_cut` also works.
  */
 #pragma once
 
-#include "PushRelabel.h"
+#include "Dinic.h"
 
 typedef array<long long, 3> Edge;
 vector<Edge> gomory_hu(int N, vector<Edge> edges) {
 	vector<Edge> tree;
 	vector<int> par(N);
 	for (int i = 1; i < N; i++) {
-		PushRelabel D(N); // Dinic also works
+		Dinic D(N);
 		for (Edge e : edges) D.add_edge(e[0], e[1], e[2], e[2]);
 		tree.push_back({i, par[i], D.calc(i, par[i])});
 		for (int j = i + 1; j < N; j++)

@@ -35,10 +35,9 @@
 \tech{1}{Graphical sequences}{\seesec{Erd\H os--Gallai}{erdos}}
 \tech{1}{Floyd-Warshall}{\see{FloydWarshall}}
 \tech{1}{Euler cycles}{\see{EulerWalk}}
-\tech{1}{Flow networks}{\see{Dinic}, \see{PushRelabel}, \see{MinCut}}
+\tech{1}{Flow networks}{\see{Dinic}, \see{MinCut}}
 \tech{2}{Lower bounds on edges}{\see{FlowWithDemands}}
-\tech{2}{Augmenting paths}{\see{EdmondsKarp}, \see{DFSMatching}}
-\tech{2}{Edmonds-Karp}{\see{EdmondsKarp}}
+\tech{2}{Augmenting paths}{\see{Dinic}, \see{HopcroftKarp}}
 \tech{1}{Bipartite matching}{\see{HopcroftKarp}, Hungarian\pageofref{code:WeightedMatching.h}}
 \tech{1}{Min. path cover}{DAG: $n - {}$max matching, \see{HopcroftKarp}}
 \tech{1}{Topological sorting}{\see{TopoSort}}
@@ -93,7 +92,7 @@
 \tech{1}{Pick's theorem}{$A = I + B/2 - 1$, \see{PolygonArea}}
 \tech{0}{\textbf{Number theory}}{\seesec{Number theory}{number-theory}}
 \tech{1}{Integer parts}{$\lfloor n/i \rfloor$ has $\le 2\sqrt n$ values, \see{ModSum}}
-\tech{1}{Divisibility}{\see{FastEratosthenes}, \see{LinearSieve}, \seesec{Estimates}{estim}}
+\tech{1}{Divisibility}{\see{LinearSieve}, \seesec{Estimates}{estim}}
 \tech{1}{Euclidean algorithm}{\see{euclid}}
 \tech{1}{Modular arithmetic}{\see{ModularArithmetic}}
 \tech{2}{Modular multiplication}{\see{ModMulLL}}
@@ -129,9 +128,9 @@
 \tech{1}{Unimodality and convex functions}{\see{TernarySearch}, GoldenSection\pageofref{code:GoldenSectionSearch.h}}
 \tech{1}{Binary search on derivative}{sign of $f(i+1) - f(i)$, \see{TernarySearch}}
 \tech{0}{\textbf{Numerical methods}}{\seesec{Numerical}{numerical}}
-\tech{1}{Numeric integration}{\see{Integrate}, \see{IntegrateAdaptive}}
+\tech{1}{Numeric integration}{\see{Integrate}}
 \tech{1}{Newton's method}{$x \mathrel{-}= f(x) / f'(x)$}
-\tech{1}{Root-finding with binary/ternary search}{\see{PolyRoots}}
+\tech{1}{Root-finding with binary/ternary search}{between the roots of $f'$ (monotone there)}
 \tech{1}{Golden section search}{\see{GoldenSectionSearch}}
 \tech{0}{\textbf{Matrices}}{\see{Matrix}, \see{MatrixInverse}}
 \tech{1}{Gaussian elimination}{\see{SolveLinear}, \see{Determinant}, \see{XorBasis}}
@@ -149,8 +148,6 @@
 \tech{1}{Area of a union of rectangles}{\see{RectangleUnion}}
 \tech{1}{Closest pair}{\see{ClosestPair}}
 \tech{1}{Coordinate-compression}{sort + unique + lower\_bound}
-\tech{1}{Quadtrees}{\see{kdTree}}
-\tech{1}{KD-trees}{\see{kdTree}}
 \tech{1}{All segment-segment intersection}{\see{IntersectingSegments}}
 \tech{0}{\textbf{Sweeping}}{sort the events}
 \tech{1}{Discretization (convert to events and sweep)}{$+1$ / $-1$ events}

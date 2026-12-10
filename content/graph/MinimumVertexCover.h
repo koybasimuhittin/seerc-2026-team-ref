@@ -9,11 +9,11 @@
  */
 #pragma once
 
-#include "DFSMatching.h"
+#include "HopcroftKarp.h"
 
 vector<int> cover(vector<vector<int>>& adj, int n, int m) {
 	vector<int> match(m, -1);
-	int res = dfs_matching(adj, match);
+	int res = hopcroft_karp(adj, match);
 	vector<bool> lseen(n, true), rseen(m);
 	for (int it : match) if (it != -1) lseen[it] = false;
 	vector<int> st, cover;
