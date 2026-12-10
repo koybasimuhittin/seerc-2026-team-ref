@@ -61,7 +61,7 @@ Python codes can go in `content/various/`.
 
 ## Rules
 
-- At most **25 pages**, not counting the cover. The **Actions** tab shows the page count after each build.
+- At most **25 pages, including the cover**. The **Actions** tab shows the page count after each build.
 - At most **63 characters** per line, indented with tabs (2 spaces wide in the PDF). Longer lines wrap.
 - Only plain English letters in code files. Letters like ç, ğ and ş break the build.
 - No macros in the C++ codes. `N`, `MOD`, `n` and `arr[N]` are assumed to be defined.

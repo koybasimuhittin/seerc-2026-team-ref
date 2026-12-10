@@ -25,7 +25,7 @@ jobs:
       - name: Show the page count
         run: |
           pages=$(grep -o 'Output written.*' build/run.log | grep -oE '[0-9]+ pages' | cut -d' ' -f1)
-          echo "Cover + $((pages - 1)) pages (limit: cover + 25)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$pages pages with the cover (limit: 25)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save the PDF
         run: |
           git config user.name "github-actions[bot]"
