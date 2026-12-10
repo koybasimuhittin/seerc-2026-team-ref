@@ -5,6 +5,9 @@
  * Source: https://github.com/hoke-t/tamu-kactl/blob/master/content/data-structures/MoQueries.h
  * Description: Answer interval queries $[l, r)$ offline by finding an approximate TSP through the queries,
  * and moving from one query to the next by adding/removing points at the ends.
+ *
+ * \textbf{Paths in a tree:} write each node twice, when the DFS enters ($in_v$) and leaves it ($out_v$). Let $in_a \le in_b$.
+ * If $a$ is an ancestor of $b$, use $[in_a, in_b + 1)$, else $[out_a, in_b + 1)$ and also add the LCA. A node seen twice is not on the path.
  * Time: O(N \sqrt Q)
  * Status: stress-tested
  */
