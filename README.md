@@ -1,34 +1,34 @@
-# Sienne Staigas: SEERC 2026 team ref
+# Sienne Staigas: SEERC 2026 team reference
 
-[KACTL](https://github.com/kth-competitive-programming/kactl)'den hazırlandı. Güncel hali: **[team-ref.pdf](team-ref.pdf)**
+Based on [KACTL](https://github.com/kth-competitive-programming/kactl). Latest version: **[team-ref.pdf](team-ref.pdf)**
 
-PDF'i elle derlemeye gerek yok. Her düzenlemeden birkaç dakika sonra kendiliğinden yenilenir.
+You don't need to build the PDF yourself. It is rebuilt automatically a few minutes after every edit.
 
-## Düzenleme
+## Editing
 
-- **Tek dosya:** dosyayı GitHub'da aç, sağ üstteki kaleme bas, değiştir, **Commit changes** de.
-- **Birkaç dosya birden:** repo sayfasındayken klavyede `.` tuşuna bas. Tarayıcıda VS Code açılır.
+- **One file:** open it on GitHub, click the pencil at the top right, make the change and click **Commit changes**.
+- **Several files:** press `.` on the repository page to open VS Code in the browser.
 
-Kodlar `content/` içinde, her bölüm bir klasör. Hangi kodun hangi sırayla basılacağı o klasördeki `chapter.tex`'te yazar:
+The codes are in `content/`, one folder per chapter. The `chapter.tex` in each folder lists which codes are printed, in order:
 
 ```latex
 \kactlimport{FenwickTree.h}
 ```
 
-| Yapmak istediğin | Nasıl |
+| To do this | Do this |
 |---|---|
-| Kod eklemek | Dosyayı klasöre koy, `chapter.tex`'e bir `\kactlimport{...}` satırı ekle |
-| Kod çıkarmak | `chapter.tex`'teki satırın başına `%` koy. Dosyayı silme, geri gerekebilir |
-| Kodu değiştirmek | `.h` ya da `.py` dosyasını düzenle |
-| Formül, açıklama eklemek | `chapter.tex`'e LaTeX olarak yaz |
-| Sondaki Techniques listesi | `content/appendix/chapter.tex` |
+| Add a code | Put the file in the folder and add a `\kactlimport{...}` line to `chapter.tex` |
+| Remove a code | Put `%` at the start of its line in `chapter.tex`. Don't delete the file, we may want it back |
+| Change a code | Edit the `.h` or `.py` file |
+| Add a formula or a note | Write it in `chapter.tex` as LaTeX |
+| Change the Techniques list at the end | Edit `content/appendix/chapter.tex` |
 
-## C++ kodu eklemek
+## Adding a C++ code
 
 ```cpp
 /**
  * Author: Berk
- * Description: Ne yaptığı, İngilizce ve kısa. Alt çizgi \_ diye yazılır.
+ * Description: What it does, in a sentence or two. Write underscores as \_.
  * Usage: sort_array(a)
  * Time: O(N \log N)
  */
@@ -39,11 +39,11 @@ void sort_array(vector<int>& a) {
 }
 ```
 
-`Author` ve `Description` zorunlu, ötekiler isteğe bağlı.
+`Author` and `Description` are required, the rest is optional.
 
-## Python kodu eklemek
+## Adding a Python code
 
-Aynısı, yalnızca açıklama `"""` içinde. Satır başlarındaki `*` kalmalı:
+The same, but with the description inside `"""`. Keep the `*` at the start of each line:
 
 ```python
 """
@@ -55,24 +55,24 @@ import sys
 numbers = list(map(int, sys.stdin.read().split()))
 ```
 
-`chapter.tex`'e `\kactlimport{ReadNumbers.py}` yazılır. Açıklamasız, olduğu gibi basmak için `\kactlimport[-l rawpy]{ReadNumbers.py}`.
+Then add `\kactlimport{ReadNumbers.py}` to `chapter.tex`. To print a file as it is, without a description, use `\kactlimport[-l rawpy]{ReadNumbers.py}`.
 
-Python kodları `content/various/` klasörüne konabilir.
+Python codes can go in `content/various/`.
 
-## Kurallar
+## Rules
 
-- Kapak hariç **en çok 25 sayfa**. Sayfa sayısı her derlemeden sonra **Actions** sekmesinde yazar.
-- Satırlar en çok **63 karakter**, girinti tab (PDF'te 2 boşluk). Uzun satır alt satıra kayar.
-- Kod dosyalarında Türkçe karakter (ç, ğ, ı, ö, ş, ü) kullanma, derlenmez.
-- C++ kodlarında macro yok. `N`, `MOD`, `n`, `arr[N]` tanımlı sayılıyor.
+- At most **25 pages**, not counting the cover. The **Actions** tab shows the page count after each build.
+- At most **63 characters** per line, indented with tabs (2 spaces wide in the PDF). Longer lines wrap.
+- Only plain English letters in code files. Letters like ç, ğ and ş break the build.
+- No macros in the C++ codes. `N`, `MOD`, `n` and `arr[N]` are assumed to be defined.
 
-## PDF yenilenmezse
+## If the PDF doesn't update
 
-**Actions** sekmesinde son satırda kırmızı çarpı varsa üstüne tıkla, hata **Build the PDF** adımında yazar. Çoğunlukla sebep `Description` içindeki `_`, `%`, `&` ya da `#` işaretidir. Önlerine `\` koy.
+Open the **Actions** tab. If the last run has a red cross, click it and look at the **Build the PDF** step. The cause is usually a `_`, `%`, `&` or `#` in a `Description`: put a `\` in front of it.
 
-## Kendi bilgisayarında derlemek (isteğe bağlı)
+## Building on your own computer (optional)
 
-`pdflatex` ve `python3` kuruluysa:
+With `pdflatex` and `python3` installed:
 
 ```bash
 ./build.sh
