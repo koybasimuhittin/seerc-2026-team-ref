@@ -4,6 +4,10 @@
  * License: CC0
  * Description: Solves $A * x = b$. If there are multiple solutions, an arbitrary one is returned.
  *  Returns rank, or -1 if no solutions. Data in $A$ and $b$ is lost.
+ *
+ * \textbf{Tridiagonal} systems $a_i = b_i a_{i-1} + c_i a_{i+1} + d_i$ ($a_0$, $a_{n+1}$ known) in $O(n)$: we have
+ * $a_i = p_i a_{i+1} + q_i$ with $p_0 = 0$, $q_0 = a_0$, $p_i = c_i / t$, $q_i = (d_i + b_i q_{i-1}) / t$ where
+ * $t = 1 - b_i p_{i-1}$. Then compute $a_n, \dots, a_1$.
  * Time: O(n^2 m)
  * Status: tested on kattis:equationsolver, and bruteforce-tested mod 3 and 5 for n,m <= 3
  */
