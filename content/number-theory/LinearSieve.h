@@ -2,6 +2,8 @@
  * Author: Muhittin Koybasi
  * Description: Smallest prime factor, $\phi$ and $\mu$ of all the numbers below \texttt{LIM}.
  * Another multiplicative function can be computed in the same way.
+ *
+ * $\phi(n) = n \prod_{p|n} (1 - 1/p)$, \quad $\sum_{d|n} \phi(d) = n$.
  * Time: LIM=1e7 $\approx$ 0.15s
  * Status: stress-tested
  */
