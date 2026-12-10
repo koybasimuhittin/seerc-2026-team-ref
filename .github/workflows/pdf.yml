@@ -1,0 +1,36 @@
+# Rebuilds team-ref.pdf after every edit and commits it.
+name: PDF
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'build.sh', '.github/workflows/pdf.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pdf
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+      - name: Build the PDF
+        run: ./build.sh
+      - name: Show the page count
+        run: |
+          pages=$(grep -o 'Output written.*' build/run.log | grep -oE '[0-9]+ pages' | cut -d' ' -f1)
+          echo "Kapak + $((pages - 1)) sayfa (sınır: kapak + 25)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add team-ref.pdf
+          git commit -m "Update team-ref.pdf" || exit 0
+          git pull --rebase
+          git push

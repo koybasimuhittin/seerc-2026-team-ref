@@ -1,0 +1,44 @@
+/**
+ * Author: chilli
+ * Date: 2019-04-25
+ * License: CC0
+ * Source: http://neerc.ifmo.ru/trains/toulouse/2017/fft2.pdf
+ * Description: Higher precision FFT, can be used for convolutions modulo arbitrary integers
+ * as long as $N\log_2N\cdot M < 8.6 \cdot 10^{14}$ (in practice $10^{16}$ or higher).
+ * Inputs must be in $[0, M)$.
+ * Time: O(N \log N), where $N = |A|+|B|$ (twice as slow as NTT or FFT)
+ * Status: stress-tested
+ * Details: An in-depth examination of precision for both FFT and FFTMod can be found
+ * here (https://github.com/simonlindholm/fft-precision/blob/master/fft-precision.md)
+ */
+#pragma once
+
+#include "FastFourierTransform.h"
+
+typedef vector<long long> vl;
+template<int M> vl conv_mod(const vl& a, const vl& b) {
+	if (a.empty() || b.empty()) return {};
+	vl res((int)a.size() + (int)b.size() - 1);
+	int B = 32 - __builtin_clz(res.size()), n = 1 << B,
+			cut = (int)(sqrt(M));
+	vector<C> L(n), R(n), outs(n), outl(n);
+	for (int i = 0; i < a.size(); i++)
+		L[i] = C((int)a[i] / cut, (int)a[i] % cut);
+	for (int i = 0; i < b.size(); i++)
+		R[i] = C((int)b[i] / cut, (int)b[i] % cut);
+	fft(L); fft(R);
+	for (int i = 0; i < n; i++) {
+		int j = -i & (n - 1);
+		outl[j] = (L[i] + conj(L[j])) * R[i] / (2.0 * n);
+		outs[j] = (L[i] - conj(L[j])) * R[i] / (2.0 * n) / 1i;
+	}
+	fft(outl); fft(outs);
+	for (int i = 0; i < res.size(); i++) {
+		long long av = (long long)(real(outl[i]) + .5),
+							cv = (long long)(imag(outs[i]) + .5);
+		long long bv = (long long)(imag(outl[i]) + .5) +
+			(long long)(real(outs[i]) + .5);
+		res[i] = ((av % M * cut + bv) % M * cut + cv) % M;
+	}
+	return res;
+}

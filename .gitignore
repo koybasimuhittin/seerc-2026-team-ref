@@ -1,0 +1,11 @@
+/build/
+*.aux
+*.log
+*.gch
+a.out
+header.tmp
+.vscode
+.DS_Store
+# KACTL's own files, not needed here
+/doc/
+/Makefile

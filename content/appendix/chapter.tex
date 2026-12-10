@@ -1,0 +1,197 @@
+\chapter{Techniques}\label{sec:techniques}
+
+% \see = a code of ours with its page, \seesec = a section with its page
+{\techfont
+\tech{0}{\textbf{Recursion}}{backtracking, memoization}
+\tech{0}{\textbf{Divide and conquer}}{merge sort, \see{ClosestPair}}
+\tech{1}{Finding interesting points in $N \log N$}{search from both ends, split there}
+\tech{0}{\textbf{Algorithm analysis}}{$10^8$ simple operations per second}
+\tech{1}{Master theorem}{$T(n) = aT(n/b) + f(n)$: compare $f$, $n^{\log_b a}$}
+\tech{1}{Amortized time complexity}{two pointers, monotone stack, DSU}
+\tech{0}{\textbf{Greedy algorithm}}{sort + priority\_queue, exchange argument}
+\tech{1}{Scheduling}{sort by deadline or end, \see{IntervalCover}}
+\tech{2}{Jobs with deadlines}{sort by deadline; if late, drop the longest}
+\tech{2}{Two machines (Johnson)}{$a < b$ first, $a$ increasing; then $b$ decreasing}
+\tech{1}{Max contiguous subvector sum}{Kadane: best sum ending here}
+\tech{1}{Invariants}{something that never changes (parity, sum, xor)}
+\tech{1}{Huffman encoding}{priority\_queue: merge the two smallest}
+\tech{0}{\textbf{Graph theory}}{\seesec{Graph}{graph}}
+\tech{1}{Dynamic graphs}{\see{DynamicConnectivity}, \see{LinkCutTree}}
+\tech{1}{Breadth first search}{queue, shortest paths with weights 1}
+\tech{1}{Depth first search}{\see{SCC}, \see{BiconnectedComponents}}
+\tech{2}{Normal trees / DFS trees}{back edges, \see{BiconnectedComponents}}
+\tech{1}{Dijkstra's algorithm}{priority\_queue, no negative edges}
+\tech{1}{MST: Prim's algorithm}{Kruskal + DSU\pageofref{code:UnionFindRollback.h}, \see{DirectedMST}}
+\tech{2}{Second best MST}{\see{SecondBestMST}}
+\tech{2}{Kruskal reconstruction tree}{\see{KruskalReconstructionTree}}
+\tech{1}{Bellman-Ford}{\see{BellmanFord}}
+\tech{1}{K\"onig's theorem and vertex cover}{\see{MinimumVertexCover}}
+\tech{1}{Min-cost max flow}{\see{MinCostMaxFlow}}
+\tech{1}{Lov\'asz toggle}{pair up sets by toggling one element}
+\tech{1}{Matrix tree theorem}{\seesec{Spanning Trees}{spanning}, \see{Determinant}}
+\tech{1}{Maximal matching, general graphs}{\see{GeneralMatching}}
+\tech{1}{Hopcroft-Karp}{\see{HopcroftKarp}}
+\tech{1}{Hall's marriage theorem}{$|N(S)| \ge |S|$ for all $S$, \see{HopcroftKarp}}
+\tech{1}{Graphical sequences}{\seesec{Erd\H os--Gallai}{erdos}}
+\tech{1}{Floyd-Warshall}{\see{FloydWarshall}}
+\tech{1}{Euler cycles}{\see{EulerWalk}}
+\tech{1}{Flow networks}{\see{Dinic}, \see{PushRelabel}, \see{MinCut}}
+\tech{2}{Lower bounds on edges}{\see{FlowWithDemands}}
+\tech{2}{Augmenting paths}{\see{EdmondsKarp}, \see{DFSMatching}}
+\tech{2}{Edmonds-Karp}{\see{EdmondsKarp}}
+\tech{1}{Bipartite matching}{\see{HopcroftKarp}, Hungarian\pageofref{code:WeightedMatching.h}}
+\tech{1}{Min. path cover}{DAG: $n - {}$max matching, \see{HopcroftKarp}}
+\tech{1}{Topological sorting}{\see{TopoSort}}
+\tech{1}{Strongly connected components}{\see{SCC}}
+\tech{1}{2-SAT}{\see{2sat}}
+\tech{1}{Cut vertices, cut-edges}{\see{BridgesArticulation}}
+\tech{1}{Biconnected components}{\see{BiconnectedComponents}}
+\tech{1}{Dominator tree}{\see{DominatorTree}}
+\tech{1}{Planar graphs (Euler's formula)}{$V - E + F = 1 + {}$components}
+\tech{1}{Pr\"ufer code}{trees with degrees $d_i$: $(n-2)! / \prod (d_i - 1)!$}
+\tech{1}{Edge coloring}{\see{EdgeColoring}}
+\tech{2}{Trees}{max degree colors, DFS}
+\tech{1}{Vertex coloring}{greedy: at most max degree $+\,1$ colors}
+\tech{2}{Bipartite graphs ($\Rightarrow$ trees)}{2 colors with BFS/DFS}
+\tech{2}{$3^n$ (special case of set cover)}{submask dp, \seesec{Bit hacks}{bits}}
+\tech{1}{Diameter and centroid}{BFS twice, \see{CentroidDecomposition}}
+\tech{1}{K'th shortest path}{Dijkstra, pop each node $k$ times}
+\tech{1}{Shortest cycle}{BFS from each node, \see{FloydWarshall}}
+\tech{0}{\textbf{Dynamic programming}}{\seesec{Dynamic programming}{dp}}
+\tech{1}{Knapsack}{\see{FastKnapsack}, bitset}
+\tech{2}{On a tree}{sizes up to min(size, $k$): $O(nk)$ in total}
+\tech{1}{Coin change}{dp[x] += dp[x - coin], coins in the outer loop}
+\tech{1}{Longest common subsequence}{dp[i][j]; permutations: LIS}
+\tech{1}{Longest increasing subsequence}{lower\_bound on the smallest ends}
+\tech{1}{Number of paths in a dag}{dp in order of \see{TopoSort}}
+\tech{1}{Shortest path in a dag}{dp in order of \see{TopoSort}}
+\tech{1}{Dynprog over intervals}{dp[l][r], \see{KnuthDP}}
+\tech{1}{Dynprog over subsets}{bitmask dp, SOS: \seesec{Bit hacks}{bits}}
+\tech{1}{Dynprog over probabilities}{\seesec{Probability}{prob}, \seesec{Markov chains}{markov}}
+\tech{1}{Dynprog over trees}{DFS, rerooting}
+\tech{1}{Dynprog on broken profile}{cell by cell, mask of the last row}
+\tech{1}{Dynprog over components}{add in sorted order, dp[i][components]}
+\tech{1}{Exactly $k$ items (aliens trick)}{\see{AliensTrick}}
+\tech{1}{Slope trick}{\see{SlopeTrick}}
+\tech{1}{Bitset}{knapsack, reachability, common neighbors: $/64$}
+\tech{1}{$3^n$ set cover}{loop over submasks, \seesec{Bit hacks}{bits}}
+\tech{1}{Divide and conquer}{\see{DivideAndConquerDP}}
+\tech{1}{Knuth optimization}{\see{KnuthDP}}
+\tech{1}{Convex hull optimizations}{\see{LineContainer}, \see{LiChaoTree}}
+\tech{1}{RMQ (sparse table a.k.a. $2^k$-jumps)}{\see{RMQ}}
+\tech{1}{Bitonic cycle}{dp[i][j]: two paths going right, sort by $x$}
+\tech{1}{Log partitioning (loop over most restricted)}{\see{SmallToLarge}}
+\tech{0}{\textbf{Combinatorics}}{\seesec{Combinatorial}{combinatorial}}
+\tech{1}{Computation of binomial coefficients}{factorials + \see{ModPow}, \seesec{Lucas}{lucas}}
+\tech{1}{Pigeon-hole principle}{$n + 1$ items, $n$ boxes: two share a box}
+\tech{1}{Stars and bars}{$n$ into $k$ boxes: $\binom{n + k - 1}{k - 1}$}
+\tech{1}{Power of $p$ in $n!$ (Legendre)}{$\lfloor n/p \rfloor + \lfloor n/p^2 \rfloor + \dots$}
+\tech{1}{Josephus problem}{$f(1) = 0$, $f(n) = (f(n - 1) + k) \bmod n$}
+\tech{1}{Gray code}{$i \oplus \lfloor i / 2 \rfloor$}
+\tech{1}{Inclusion/exclusion}{bitmask with signs, \seesec{M\"obius}{mobius}}
+\tech{1}{Catalan number}{\seesec{Catalan numbers}{catalan}}
+\tech{1}{Pick's theorem}{$A = I + B/2 - 1$, \see{PolygonArea}}
+\tech{0}{\textbf{Number theory}}{\seesec{Number theory}{number-theory}}
+\tech{1}{Integer parts}{$\lfloor n/i \rfloor$ has $\le 2\sqrt n$ values, \see{ModSum}}
+\tech{1}{Divisibility}{\see{FastEratosthenes}, \see{LinearSieve}, \seesec{Estimates}{estim}}
+\tech{1}{Euclidean algorithm}{\see{euclid}}
+\tech{1}{Modular arithmetic}{\see{ModularArithmetic}}
+\tech{2}{Modular multiplication}{\see{ModMulLL}}
+\tech{2}{Modular inverses}{\see{ModInverse}, \see{euclid}}
+\tech{2}{Modular exponentiation by squaring}{\see{ModPow}}
+\tech{1}{Chinese remainder theorem}{\see{CRT}}
+\tech{1}{Fermat's little theorem}{$a^{p-1} \equiv 1$, inverse $= a^{p-2}$, \see{ModPow}}
+\tech{1}{Euler's theorem}{$a^{\phi(m)} \equiv 1 \pmod m$, \see{phiFunction}}
+\tech{1}{Phi function}{\see{phiFunction}}
+\tech{1}{Sums of $\phi$, $\mu$; prime counting}{\see{MultiplicativeSums}}
+\tech{1}{Discrete logarithm and root}{\see{ModLog}, \see{PrimitiveRoot}}
+\tech{1}{Frobenius number}{coprime $a, b$: $ab - a - b$}
+\tech{1}{Quadratic reciprocity}{\see{ModSqrt}}
+\tech{1}{Pollard-Rho}{\see{Factor}}
+\tech{1}{Miller-Rabin}{\see{MillerRabin}}
+\tech{1}{Hensel lifting}{Newton: root mod $p^k \to$ mod $p^{k+1}$}
+\tech{1}{Vieta root jumping}{$x_1 + x_2 = -b/a$, \seesec{Equations}{eq}}
+\tech{0}{\textbf{Game theory}}{win/lose states, Grundy numbers}
+\tech{1}{Combinatorial games}{losing iff every move leads to a winning state}
+\tech{1}{Game trees}{DFS + memoization}
+\tech{1}{Mini-max}{DFS: max on my moves, min on theirs}
+\tech{1}{Nim}{first player wins iff xor of piles $\ne 0$}
+\tech{1}{Games on graphs}{win/lose dp backwards, \see{TopoSort}}
+\tech{1}{Games on graphs with loops}{\see{GamesOnGraphs}}
+\tech{1}{Grundy numbers}{mex of the next states, xor of the games}
+\tech{1}{Bipartite games w/o repetition}{start always matched, \see{HopcroftKarp}}
+\tech{1}{General games w/o repetition}{start always matched, \see{GeneralMatching}}
+\tech{1}{Alpha-beta pruning}{mini-max, stop when $\alpha \ge \beta$}
+\tech{0}{\textbf{Probability theory}}{\seesec{Probability}{prob}, \seesec{Markov chains}{markov}}
+\tech{0}{\textbf{Optimization}}{\seesec{Optimization}{opt}}
+\tech{1}{Binary search}{lower\_bound, monotone check}
+\tech{1}{Ternary search}{\see{TernarySearch}}
+\tech{1}{Unimodality and convex functions}{\see{TernarySearch}, GoldenSection\pageofref{code:GoldenSectionSearch.h}}
+\tech{1}{Binary search on derivative}{sign of $f(i+1) - f(i)$, \see{TernarySearch}}
+\tech{0}{\textbf{Numerical methods}}{\seesec{Numerical}{numerical}}
+\tech{1}{Numeric integration}{\see{Integrate}, \see{IntegrateAdaptive}}
+\tech{1}{Newton's method}{$x \mathrel{-}= f(x) / f'(x)$}
+\tech{1}{Root-finding with binary/ternary search}{\see{PolyRoots}}
+\tech{1}{Golden section search}{\see{GoldenSectionSearch}}
+\tech{0}{\textbf{Matrices}}{\see{Matrix}, \see{MatrixInverse}}
+\tech{1}{Gaussian elimination}{\see{SolveLinear}, \see{Determinant}, \see{XorBasis}}
+\tech{1}{Exponentiation by squaring}{\see{Matrix}, \see{LinearRecurrence}}
+\tech{0}{\textbf{Sorting}}{sort, nth\_element, merge sort (inversions)}
+\tech{1}{Radix sort}{counting sort per digit, \see{SuffixArray}}
+\tech{0}{\textbf{Geometry}}{\seesec{Geometry}{geometry}, \seesec{Triangles}{mgeo}}
+\tech{1}{Coordinates and vectors}{\see{Point}}
+\tech{2}{Cross product}{\see{Point}, \see{sideOf}}
+\tech{2}{Scalar product}{\see{Point}}
+\tech{1}{Convex hull}{\see{ConvexHull}}
+\tech{1}{Polygon cut}{\see{PolygonCut}}
+\tech{1}{Half-plane intersection}{\see{HalfPlaneIntersection}}
+\tech{1}{Minkowski sum}{\see{MinkowskiSum}}
+\tech{1}{Area of a union of rectangles}{\see{RectangleUnion}}
+\tech{1}{Closest pair}{\see{ClosestPair}}
+\tech{1}{Coordinate-compression}{sort + unique + lower\_bound}
+\tech{1}{Quadtrees}{\see{kdTree}}
+\tech{1}{KD-trees}{\see{kdTree}}
+\tech{1}{All segment-segment intersection}{\see{IntersectingSegments}}
+\tech{0}{\textbf{Sweeping}}{sort the events}
+\tech{1}{Discretization (convert to events and sweep)}{$+1$ / $-1$ events}
+\tech{1}{Angle sweeping}{\see{Angle}}
+\tech{1}{Line sweeping}{sort by $x$ + \see{FenwickTree} or set}
+\tech{1}{Discrete second derivatives}{difference array applied twice}
+\tech{0}{\textbf{Strings}}{\seesec{Strings}{strings}}
+\tech{1}{Longest common substring}{\see{SuffixAutomaton}, \see{SuffixArray}}
+\tech{1}{Palindrome subsequences}{dp[l][r], LCS with the reverse}
+\tech{1}{Palindromic substrings}{\see{Manacher}, \see{PalindromicTree}}
+\tech{1}{Knuth-Morris-Pratt}{\see{KMP}}
+\tech{1}{Tries}{\see{AhoCorasick}}
+\tech{1}{Rolling polynomial hashes}{\see{Hashing}}
+\tech{1}{Suffix array}{\see{SuffixArray}}
+\tech{1}{Suffix tree}{\see{SuffixAutomaton}}
+\tech{1}{Aho-Corasick}{\see{AhoCorasick}}
+\tech{1}{Manacher's algorithm}{\see{Manacher}}
+\tech{1}{Letter position lists}{vector of places per letter, lower\_bound}
+\tech{1}{Lyndon factorization}{\see{Lyndon}}
+\tech{1}{Repetitions ($xx$)}{\see{Repetitions}}
+\tech{1}{Expression parsing}{\see{ExpressionParsing}}
+\tech{0}{\textbf{Combinatorial search}}{backtracking}
+\tech{1}{Meet in the middle}{two halves of $2^{n/2}$, \see{HashMap}}
+\tech{1}{Randomization}{good with probability $\ge 1/2$: try 20 times}
+\tech{1}{Matroid intersection}{\see{MatroidIntersection}}
+\tech{1}{Brute-force with pruning}{backtracking, \see{MaximumClique}}
+\tech{1}{Best-first (A*)}{Dijkstra with distance + estimate}
+\tech{1}{Bidirectional search}{BFS from both ends}
+\tech{1}{Iterative deepening DFS / A*}{DFS with a growing depth limit}
+\tech{0}{\textbf{Data structures}}{\seesec{Data structures}{data-structures}}
+\tech{1}{LCA ($2^k$-jumps in trees in general)}{\see{BinaryLifting}, \see{LCA}}
+\tech{1}{Pull/push-technique on trees}{\see{LazySegmentTree}}
+\tech{1}{Heavy-light decomposition}{\see{HLD}}
+\tech{1}{Centroid decomposition}{\see{CentroidDecomposition}}
+\tech{1}{Lazy propagation}{\see{LazySegmentTree}}
+\tech{1}{Self-balancing trees}{\see{Treap}, \see{OrderStatisticTree}}
+\tech{1}{Convex hull trick}{\see{LineContainer}}
+\tech{1}{Monotone queues / stacks / sliding queues}{deque, pop while worse}
+\tech{1}{Sliding queue using 2 stacks}{keep the min of each stack}
+\tech{1}{Persistent segment tree}{\see{PersistentSegmentTree}}
+\tech{1}{Dynamic segment tree, merging}{\see{DynamicSegmentTree}}
+\tech{1}{Segment tree beats}{\see{SegmentTreeBeats}}
+\tech{1}{Offline 2D / 3D queries}{\see{CDQ}}
+\par}

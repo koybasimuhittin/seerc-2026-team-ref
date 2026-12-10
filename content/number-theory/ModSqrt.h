@@ -1,0 +1,34 @@
+/**
+ * Author: Simon Lindholm
+ * Date: 2016-08-31
+ * License: CC0
+ * Source: http://eli.thegreenplace.net/2009/03/07/computing-modular-square-roots-in-python/
+ * Description: Tonelli-Shanks algorithm for modular square roots. Finds $x$ s.t. $x^2 = a \pmod p$ ($-x$ gives the other solution).
+ * Time: O(\log^2 p) worst case, O(\log p) for most $p$
+ * Status: Tested for all a,p <= 10000
+ */
+#pragma once
+
+#include "ModPow.h"
+
+long long sqrt(long long a, long long p) {
+	a %= p;
+	if (a < 0) a += p;
+	if (a == 0) return 0;
+	assert(fpow(a, (p - 1) / 2, p) == 1); // else no solution
+	if (p % 4 == 3) return fpow(a, (p + 1) / 4, p);
+	// a^(n+3)/8 or 2^(n+3)/8 * 2^(n-1)/4 works if p % 8 == 5
+	long long s = p - 1, n = 2;
+	int r = 0, m;
+	while (s % 2 == 0) { ++r; s /= 2; }
+	while (fpow(n, (p - 1) / 2, p) != p - 1) n++;
+	long long x = fpow(a, (s + 1) / 2, p);
+	long long b = fpow(a, s, p), g = fpow(n, s, p);
+	for (;; r = m) {
+		long long t = b;
+		for (m = 0; m < r && t != 1; m++) t = t * t % p;
+		if (m == 0) return x;
+		long long gs = fpow(g, 1LL << (r - m - 1), p);
+		g = gs * gs % p; x = x * gs % p; b = b * g % p;
+	}
+}
