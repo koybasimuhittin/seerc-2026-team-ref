@@ -21,7 +21,7 @@ The codes are in `content/`, one folder per chapter. The `chapter.tex` in each f
 | Remove a code | Put `%` at the start of its line in `chapter.tex`. Don't delete the file, we may want it back |
 | Change a code | Edit the `.h` or `.py` file |
 | Add a formula or a note | Write it in `chapter.tex` as LaTeX |
-| Change the Techniques list at the end | Edit `content/appendix/chapter.tex` |
+| Print the Techniques list at the end | Remove the `%` before `\kactlchapter{appendix}` in `content/kactl.tex` |
 
 ## Adding a C++ code
 
