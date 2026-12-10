@@ -1,0 +1,87 @@
+\chapter{Extra}\label{sec:extra}
+
+\section{Geometry}
+	\kactlimport{CircleUnion.h}
+
+	\subsection{Lattice and counting}
+	\textbf{Pick:} a lattice polygon with area $A$, $I$ lattice points
+	inside and $B$ on the border has $A = I + B/2 - 1$. A segment
+	between lattice points $p, q$ has $\gcd(|dx|, |dy|) + 1$ lattice
+	points. \textbf{Euler:} a planar graph has $V - E + F = 1 + C$
+	($C$ components, $F$ counts the outer face); $E \le 3V - 6$ for $V \ge 3$.
+	Counting triangles or other figures over all triples: fix one
+	point or one pair and sort the rest by angle, or sweep all
+	directions with AllDirections.
+
+	\kactlimport{AllDirections.h}
+
+\section{Numerical}
+	\kactlimport{LagrangeMod.h}
+	\kactlimport{SolveLinearMod.h}
+
+	\subsection{Floor blocks}
+	$\lfloor n/i \rfloor$ takes $O(\sqrt n)$ values. For each block
+	of $i$ with the same value $v$:
+	\verb@for (l = 1; l <= n; l = r + 1)@ \verb@{ v = n / l; r = n / v; ... }@
+
+	\subsection{Expected value with cycles}
+	If $E_s$ depends on states that lead back to $s$, write each
+	unknown as $a + b E_s$ while substituting along the cycle, then
+	solve $E_s = a + b E_s$. A step that succeeds with probability $p$
+	costs $1/p$ tries in expectation. If nothing simplifies, solve the
+	linear system (SolveLinear, or SolveLinearMod for answers mod $p$).
+
+\section{Game theory}
+	\textbf{Sprague--Grundy:} $g(s) = \operatorname{mex}\{g(t) : s \to t\}$,
+	a position is lost iff $g = 0$, and a sum of games has $g = g_1 \oplus
+	\dots \oplus g_k$. Compute $g$ by brute force for small states and
+	look for a pattern.\\
+	\textbf{Nim:} lost iff $a_1 \oplus \dots \oplus a_n = 0$.
+	\emph{Mis\`ere} (last move loses): same, unless all $a_i \le 1$, then
+	lost iff the number of ones is odd.\\
+	\textbf{Moore's Nim$_k$} (take from up to $k$ piles): lost iff, for
+	every bit, the number of piles with that bit set is $\equiv 0 \pmod{k+1}$.\\
+	\textbf{Staircase Nim} (move coins from step $i$ to $i-1$): Nim on
+	the odd steps.\\
+	\textbf{Take 1..$k$ from one pile:} $g(a) = a \bmod (k+1)$.\\
+	\textbf{Wythoff} (take $x$ from one pile or from both): lost iff
+	$\{a,b\} = \{\lfloor k\varphi \rfloor, \lfloor k\varphi^2 \rfloor\}$,
+	$\varphi = \frac{1+\sqrt5}2$.\\
+	\textbf{Strategy stealing / symmetry:} if an extra move cannot hurt,
+	the first player wins; mirror the opponent in symmetric games.
+
+\section{Combinatorics}
+	\subsection{Identities}
+	\textbf{Stars and bars:} $x_1 + \dots + x_k = n$, $x_i \ge 0$:
+	$\binom{n+k-1}{k-1}$ solutions; with $x_i \le c$ use
+	inclusion--exclusion over the $x_i$ that exceed $c$:
+	$\sum_j (-1)^j \binom kj \binom{n - j(c+1) + k-1}{k-1}$.\\
+	\textbf{Vandermonde:} $\sum_i \binom ai \binom b{k-i} = \binom{a+b}k$.
+	\textbf{Hockey stick:} $\sum_{i=r}^n \binom ir = \binom{n+1}{r+1}$.\\
+	\textbf{Reflection:} monotone paths $(0,0) \to (n,m)$ that touch
+	the line $y = x + c$ ($c > 0$, $m \le n + c$): $\binom{n+m}{n+c}$. \textbf{Ballot:}
+	A gets $a$ votes, B gets $b < a$, A always strictly ahead:
+	$\frac{a-b}{a+b}\binom{a+b}a$.\\
+	\textbf{Parity:} $\binom nk$ is odd iff $k \,\&\, n = k$
+	(Lucas). The power of $p$ in $\binom nk$ is the number of carries
+	when adding $k$ and $n-k$ in base $p$ (Kummer). The power of
+	$p$ in $n!$ is $\sum_{i \ge 1} \lfloor n / p^i \rfloor$ (Legendre).
+
+	\subsection{Order theorems}
+	\textbf{Dilworth:} in a poset, the max antichain equals the min
+	number of chains covering it (min path cover in the DAG of
+	the order, by matching). \textbf{Mirsky:} the longest chain equals
+	the min number of antichains covering it. So a sequence splits
+	into $k$ decreasing sequences iff its LIS is $\le k$.
+	\textbf{Erd\H{o}s--Szekeres:} any sequence of $ab+1$ distinct numbers
+	has an increasing subsequence of length $a+1$ or a decreasing one
+	of length $b+1$.\\
+	\textbf{Hall:} a bipartite graph has a matching covering $L$ iff
+	$|N(S)| \ge |S|$ for every $S \subseteq L$. Deficiency version:
+	max matching $= |L| - \max_S (|S| - |N(S)|)$.
+	\textbf{K\"onig:} in a bipartite graph, max matching = min vertex
+	cover, max independent set $= V -$ max matching.
+
+\section{Python}
+	\kactlimport{PythonTemplate.py}
+	\kactlimport{PythonDecimal.py}
